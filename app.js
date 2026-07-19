@@ -1,5 +1,8 @@
 (function () {
   const config = window.FUNNEL_CONFIG || {};
+  const whatsappNumber = String(config.whatsappNumber || "").replace(/\D/g, "");
+  const whatsappUrl = (message) =>
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   document.querySelectorAll("[data-price]").forEach((element) => {
     element.textContent = config.price || "399 Mt";
@@ -17,16 +20,27 @@
   });
 
   document.querySelectorAll("[data-checkout]").forEach((element) => {
-    element.addEventListener("click", (event) => {
-      if (!config.checkoutUrl) {
+    const destination = config.checkoutUrl ||
+      (whatsappNumber
+        ? whatsappUrl(
+            config.whatsappPurchaseMessage ||
+              "Olá! Quero comprar o e-book Unhas de Sucesso."
+          )
+        : "");
+
+    if (!destination) {
+      element.addEventListener("click", (event) => {
         event.preventDefault();
         window.alert(
-          "Checkout ainda não ligado. Cole o link de pagamento do PaySuite em site/config.js."
+          "A compra ainda não está disponível. Entre em contacto para receber ajuda."
         );
-        return;
-      }
-      element.setAttribute("href", config.checkoutUrl);
-    });
+      });
+      return;
+    }
+
+    element.setAttribute("href", destination);
+    element.setAttribute("target", "_blank");
+    element.setAttribute("rel", "noopener");
   });
 
   document.querySelectorAll("[data-whatsapp]").forEach((element) => {
@@ -34,13 +48,15 @@
       element.hidden = true;
       return;
     }
-    const number = String(config.whatsappNumber).replace(/\D/g, "");
     element.setAttribute(
       "href",
-      `https://wa.me/${number}?text=${encodeURIComponent(
-        "Olá! Tenho uma dúvida sobre o e-book Unhas de Sucesso."
-      )}`
+      whatsappUrl(
+        config.whatsappContactMessage ||
+          "Olá! Tenho uma dúvida sobre o e-book Unhas de Sucesso."
+      )
     );
+    element.setAttribute("target", "_blank");
+    element.setAttribute("rel", "noopener");
   });
 
   const form = document.querySelector("[data-lead-form]");
@@ -48,10 +64,14 @@
     if (config.leadFormAction) {
       form.setAttribute("action", config.leadFormAction);
       form.setAttribute("method", "post");
+      form.addEventListener("submit", () => {
+        const phone = form.querySelector("[name='SMS']");
+        if (phone) phone.value = phone.value.replace(/\D/g, "");
+      });
     } else {
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const name = form.querySelector("[name='FIRSTNAME']")?.value || "";
+        const name = form.querySelector("[name='NOME'], [name='FIRSTNAME']")?.value || "";
         const destination = new URL("obrigado.html", window.location.href);
         if (name) destination.searchParams.set("nome", name);
         window.location.href = destination.toString();
@@ -66,4 +86,3 @@
     if (name) greeting.textContent = `Tudo certo, ${name}!`;
   }
 })();
-

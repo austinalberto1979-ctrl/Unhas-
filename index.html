@@ -3,114 +3,224 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Baixe grátis o Kit Essencial da Manicure Iniciante.">
-  <title>Kit Essencial da Manicure Iniciante | Unhas de Sucesso</title>
+  <meta name="description" content="Unhas de Sucesso: e-book curso visual de Manicure do Zero, com 28 páginas em PDF, nove passos e treino de sete dias.">
+  <meta name="theme-color" content="#080709">
+  <title>E-book Curso Manicure do Zero | Unhas de Sucesso</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-capture">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+
   <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="index.html">UNHAS DE SUCESSO</a>
+      <a class="brand" href="index.html" aria-label="Unhas de Sucesso — início">
+        <span class="brand-mark" aria-hidden="true">US</span>
+        <span class="brand-copy"><strong>Unhas de Sucesso</strong><small>Manicure do zero</small></span>
+      </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#conteudo">O que recebe</a>
+        <a href="oferta.html">O e-book</a>
+        <a href="#conteudo">O que ensina</a>
         <a href="#duvidas">Dúvidas</a>
-        <a class="button" href="#formulario">Baixar grátis</a>
+        <a class="button button-small" href="oferta.html#oferta">Comprar <span data-price>399 Mt</span></a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
+  <main id="conteudo-principal">
+    <section class="hero hero-capture">
+      <div class="container hero-grid capture-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Guia visual gratuito</p>
-          <h1>Comece a fazer unhas bonitas sem comprar um kit enorme.</h1>
-          <p class="lead">Receba gratuitamente uma checklist visual com os 12 materiais essenciais, a sequência da manicure e os cinco erros que mais atrapalham iniciantes.</p>
-          <ul class="benefit-list">
-            <li>Descubra o que realmente vale comprar.</li>
-            <li>Organize a manicure numa sequência de nove passos.</li>
-            <li>Evite força excessiva, verniz acumulado e compras por impulso.</li>
+          <p class="eyebrow"><span>Unhas de Sucesso • e-book curso visual</span></p>
+          <h1>Manicure do Zero. <em>Unhas bonitas começam com técnica.</em></h1>
+          <p class="lead">Aprenda a fazer uma manicure completa e transforme o cuidado das unhas num momento de beleza, confiança e novas possibilidades.</p>
+
+          <div class="product-glance" aria-label="Resumo do produto">
+            <div><span>O que você compra</span><strong>E-book curso em PDF</strong></div>
+            <div><span>Investimento</span><strong data-price>399 Mt</strong><small>pagamento único</small></div>
+          </div>
+
+          <div class="hero-actions capture-actions">
+            <a class="button large" href="#" data-checkout>Quero aprender por <span data-price>399 Mt</span> <span aria-hidden="true">→</span></a>
+            <a class="button secondary large" href="#formulario">Experimentar gratuitamente</a>
+          </div>
+
+          <ul class="benefit-list hero-benefits">
+            <li><span>Cuide das suas unhas com mais capricho, no seu tempo.</span></li>
+            <li><span>Aprenda uma sequência para um acabamento mais bonito e uniforme.</span></li>
+            <li><span>Transforme o autocuidado numa habilidade que pode abrir oportunidades.</span></li>
           </ul>
 
-          <form class="form-card" id="formulario" data-lead-form>
+          <form class="form-card" id="formulario" method="post" accept-charset="UTF-8" data-lead-form>
+            <div class="form-heading">
+              <span class="form-badge">GUIA GRÁTIS</span>
+              <div><strong>Quer experimentar antes de comprar?</strong><small>Receba 10 páginas gratuitas do método visual.</small></div>
+            </div>
             <div class="form-grid">
               <div class="field">
-                <label for="firstname">Primeiro nome</label>
-                <input id="firstname" name="FIRSTNAME" autocomplete="given-name" required placeholder="Como devemos chamar você?">
+                <label for="nome">Primeiro nome</label>
+                <input id="nome" name="NOME" autocomplete="given-name" maxlength="200" required placeholder="Como devemos chamar você?">
               </div>
               <div class="field">
                 <label for="email">E-mail</label>
                 <input id="email" name="EMAIL" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
               </div>
               <div class="field full">
-                <label for="phone">WhatsApp <span aria-hidden="true">(opcional)</span></label>
-                <input id="phone" name="SMS" type="tel" autocomplete="tel" placeholder="+258 ...">
+                <label for="phone">WhatsApp</label>
+                <div class="phone-input">
+                  <span aria-hidden="true">+258</span>
+                  <input id="phone" name="SMS" type="tel" autocomplete="tel-national" inputmode="tel" required placeholder="84 123 4567" aria-describedby="phone-help">
+                </div>
+                <small id="phone-help">Digite apenas o número depois de +258.</small>
               </div>
               <label class="consent">
-                <input type="checkbox" required>
-                <span>Aceito receber o guia e conteúdos sobre manicure. Posso cancelar a qualquer momento.</span>
+                <input type="checkbox" name="CONSETIMENTO" value="1" required>
+                <span>Aceito receber o guia e conteúdos sobre manicure. Posso cancelar quando quiser.</span>
               </label>
-              <button class="button wide large" type="submit">Quero receber o guia gratuito</button>
+              <input type="hidden" name="SMS__COUNTRY_CODE" value="+258">
+              <input class="honeypot" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="locale" value="pt">
+              <button class="button wide large" type="submit">Quero experimentar o método <span aria-hidden="true">→</span></button>
             </div>
-            <p class="form-note">Sem spam. Os seus dados serão usados apenas para entregar o material e os conteúdos solicitados.</p>
+            <p class="form-note"><span aria-hidden="true">●</span> Sem spam. Usamos os seus dados apenas para enviar o material solicitado.</p>
           </form>
         </div>
 
-        <div class="mockup-wrap" aria-label="Capa do guia gratuito">
-          <img class="mockup" src="assets/isca-cover.png" alt="Capa do Kit Essencial da Manicure Iniciante">
-          <div class="mini-proof"><span>PDF A4</span><span>6 páginas</span><span>Fotografias reais</span></div>
+        <div class="hero-visual capture-visual" aria-label="Mãos femininas com manicure vinho e capa do e-book curso Unhas de Sucesso">
+          <figure class="photo-frame hero-photo">
+            <img src="assets/manicure-luxo.jpg" alt="Mãos femininas com unhas vinho bem cuidadas" width="1120" height="1400">
+          </figure>
+          <div class="photo-caption"><span></span> Beleza que você aprende a criar</div>
+          <img class="guide-float" src="assets/capa-ebook.png" alt="Capa do e-book curso Unhas de Sucesso: Manicure do Zero" width="1240" height="1754">
+          <div class="hand-note">
+            <strong>E-book curso completo</strong>
+            <span>28 páginas • 9 passos • plano de 7 dias</span>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Características do e-book curso">
+      <div class="container trust-grid">
+        <div><strong>PDF</strong><span>e-book curso visual</span></div>
+        <div><strong>28</strong><span>páginas A4</span></div>
+        <div><strong>9</strong><span>passos completos</span></div>
+        <div><strong>7</strong><span>dias de treino</span></div>
+      </div>
+    </section>
+
+    <section class="section path-section" id="caminhos">
+      <div class="container">
+        <div class="section-heading center-heading">
+          <p class="eyebrow"><span>Depois de conhecer o produto</span></p>
+          <h2>O que a manicure pode representar para você?</h2>
+          <p class="lead">Não existe um único motivo para começar. Escolha o resultado que mais combina com o seu momento.</p>
+        </div>
+        <div class="path-grid">
+          <article class="path-card path-self">
+            <span class="path-number">01</span>
+            <p class="path-label">Quero cuidar de mim</p>
+            <h3>Fazer as minhas próprias unhas</h3>
+            <p>Ter um momento de autocuidado, escolher a cor e terminar com a satisfação de dizer: fui eu que fiz.</p>
+            <div class="path-result"><strong>Você procura</strong><span>autonomia e unhas bem cuidadas</span></div>
+            <a class="text-link" href="#formulario">Este é o meu caminho <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="path-card path-skill">
+            <span class="path-number">02</span>
+            <p class="path-label">Quero aprender de verdade</p>
+            <h3>Ganhar confiança numa habilidade</h3>
+            <p>Parar de improvisar, entender a ordem e perceber a mão ficando mais firme a cada treino.</p>
+            <div class="path-result"><strong>Você procura</strong><span>direção, técnica e evolução visível</span></div>
+            <a class="text-link" href="#formulario">Este é o meu caminho <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="path-card path-opportunity">
+            <span class="path-number">03</span>
+            <p class="path-label">Quero criar uma possibilidade</p>
+            <h3>Começar um pequeno portfólio</h3>
+            <p>Praticar com responsabilidade, fotografar os resultados e construir uma base para futuramente atender.</p>
+            <div class="path-result"><strong>Você procura</strong><span>uma habilidade que possa gerar oportunidades</span></div>
+            <a class="text-link" href="#formulario">Este é o meu caminho <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <p class="path-note">O guia não promete renda imediata. Ele oferece o primeiro passo real: aprender, praticar e registar a evolução.</p>
       </div>
     </section>
 
     <section class="section white" id="conteudo">
       <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Um começo claro</p>
-          <h2>Abra o guia e saiba exatamente por onde começar.</h2>
-          <p class="lead">Nada de listas enormes ou explicações difíceis. O material foi organizado para ser observado e usado.</p>
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow"><span>A experiência do guia</span></p><h2>Da dúvida ao primeiro resultado que dá orgulho.</h2></div>
+          <p class="lead">Cada página foi pensada para responder uma pergunta simples: o que faço agora? Você abre, observa, pratica e consegue perceber a própria evolução.</p>
         </div>
-        <div class="cards">
-          <article class="card"><div class="card-number">01</div><h3>12 materiais</h3><p>Um kit curto, acessível e suficiente para iniciar a prática.</p></article>
-          <article class="card"><div class="card-number">02</div><h3>9 passos</h3><p>A ordem completa, da mesa limpa à conferência do resultado.</p></article>
-          <article class="card"><div class="card-number">03</div><h3>5 erros</h3><p>Correções simples para evitar força, excesso e retrabalho.</p></article>
+        <div class="cards feature-cards">
+          <article class="card">
+            <div class="card-top"><span class="card-number">01</span><span class="card-icon" aria-hidden="true">✦</span></div>
+            <h3>Encontre o seu caminho</h3>
+            <p>Comece pelo autocuidado, pela habilidade ou pela possibilidade de um futuro atendimento.</p>
+          </article>
+          <article class="card featured-card">
+            <div class="card-top"><span class="card-number">02</span><span class="card-icon" aria-hidden="true">↳</span></div>
+            <h3>Pratique com direção</h3>
+            <p>Siga os nove passos e saiba sempre qual movimento treinar a seguir.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="card-number">03</span><span class="card-icon" aria-hidden="true">✓</span></div>
+            <h3>Veja a sua evolução</h3>
+            <p>Compare as fotos do primeiro e do sétimo dia e inicie um registo do seu trabalho.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section blush">
-      <div class="container center">
-        <p class="eyebrow">Prática, não confusão</p>
-        <h2>Você não precisa saber tudo para dar o primeiro passo.</h2>
-        <p class="lead">Precisa apenas de uma sequência segura, poucos materiais e vontade de repetir um movimento de cada vez.</p>
-        <a class="button large" href="#formulario">Baixar o Kit Essencial</a>
+    <section class="section story-section">
+      <div class="container story-grid">
+        <div class="story-visual">
+          <img src="assets/photo-pratica-casa.jpg" alt="Mulher praticando os cuidados das unhas em casa" loading="lazy" width="1600" height="1067">
+          <div class="story-stamp"><strong>7 dias</strong><span>para criar ritmo</span></div>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow"><span>Imagine o momento</span></p>
+          <h2>Olhar para as suas mãos e saber que foi você que fez.</h2>
+          <p class="lead">A primeira manicure não precisa ser perfeita. Precisa mostrar que você avançou: uma mesa organizada, um movimento mais seguro e um resultado melhor do que ontem.</p>
+          <blockquote>“A confiança não chega antes da prática. Ela aparece quando você percebe a própria evolução.”</blockquote>
+          <a class="text-link" href="#formulario">Quero viver essa experiência <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
-    <section class="section white" id="duvidas">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Perguntas frequentes</p>
+    <section class="section faq-section" id="duvidas">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow"><span>Perguntas frequentes</span></p>
           <h2>Antes de baixar</h2>
+          <p>O guia foi criado para iniciantes e não exige nenhuma experiência anterior.</p>
+          <a class="button secondary" href="#formulario">Baixar o Kit Essencial</a>
         </div>
         <div class="faq">
-          <details><summary>O guia é realmente gratuito?</summary><p>Sim. Você informa o seu nome e e-mail e recebe o PDF sem custo.</p></details>
-          <details><summary>Preciso ter experiência?</summary><p>Não. O material foi criado para quem está a começar.</p></details>
-          <details><summary>O guia ensina gel ou acrílico?</summary><p>Não. Ele apresenta os fundamentos de uma manicure básica com verniz.</p></details>
-          <details><summary>Posso abrir no telefone?</summary><p>Sim. O PDF pode ser lido no telefone, tablet ou computador e também pode ser impresso.</p></details>
+          <details><summary>O guia é realmente gratuito?<span aria-hidden="true">+</span></summary><p>Sim. Você informa o seu nome e e-mail e recebe o PDF sem custo.</p></details>
+          <details><summary>Preciso ter experiência?<span aria-hidden="true">+</span></summary><p>Não. O material começa pelos materiais, organização e fundamentos básicos.</p></details>
+          <details><summary>O guia ensina gel ou acrílico?<span aria-hidden="true">+</span></summary><p>Não. Ele apresenta os fundamentos de uma manicure básica com verniz.</p></details>
+          <details><summary>Posso abrir no telefone?<span aria-hidden="true">+</span></summary><p>Sim. O PDF funciona no telefone, tablet ou computador e também pode ser impresso.</p></details>
+          <details><summary>Essa habilidade pode tornar-se uma fonte de renda?<span aria-hidden="true">+</span></summary><p>Pode criar oportunidades depois de prática, higiene, um portfólio consistente e respeito às regras profissionais locais. O guia ajuda no começo, mas não promete rendimento imediato.</p></details>
         </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="container closing-grid">
+        <div><p class="eyebrow light"><span>Seu primeiro passo</span></p><h2>Uma habilidade pode começar como autocuidado e crescer com você.</h2><p>Descubra o seu caminho dentro do guia gratuito.</p></div>
+        <a class="button gold large" href="#formulario">Começar gratuitamente <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-row">
-      <span>© 2026 Austin • Unhas de Sucesso</span>
-      <span><a href="privacidade.html">Privacidade</a> • <a data-whatsapp href="#">Contacto</a></span>
+      <a class="footer-brand" href="index.html"><span>US</span><strong>Unhas de Sucesso</strong></a>
+      <span>© 2026 Austin • Conteúdo educativo para iniciantes</span>
+      <span><a href="privacidade.html">Privacidade</a><a data-whatsapp href="#">Contacto</a></span>
     </div>
   </footer>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
-
